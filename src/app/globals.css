@@ -1,8 +1,339 @@
 @import "tailwindcss";
 @config "../../tailwind.config.mjs";
 
+:root {
+  --mint: #7cffb2;
+  --cyan: #5ce1ff;
+  --violet: #c792ea;
+  --amber: #ffc857;
+  --pink: #ff5c8a;
+  --mx: 0;
+  --my: 0;
+}
+
+html {
+  background: #050608;
+}
+
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ─────────────────────────── VICTOR.OS (home page) ─────────────────────────── */
+
+.os-root {
+  cursor: crosshair;
+}
+.os-root a,
+.os-root button,
+.os-root [role="tab"] {
+  cursor: pointer;
+}
+.os-root ::selection {
+  background: var(--mint);
+  color: #050608;
+}
+
+/* glassy panel used by windows and cards */
+.panel {
+  position: relative;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: linear-gradient(180deg, rgb(16 18 24 / 0.84), rgb(8 9 12 / 0.84));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: rgb(12 14 18 / 0.85);
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  color: rgb(212 212 216);
+}
+
+.btn-primary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.7rem 1.2rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 13px;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
+}
+.btn-primary {
+  background: var(--mint);
+  color: #050608;
+  font-weight: 600;
+  box-shadow: 0 0 0 0 var(--mint);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px -10px var(--mint);
+}
+.btn-ghost {
+  border: 1px solid rgb(255 255 255 / 0.14);
+  background: rgb(12 14 18 / 0.75);
+  color: rgb(228 228 231);
+}
+.btn-ghost:hover {
+  border-color: var(--mint);
+  color: var(--mint);
+  transform: translateY(-2px);
+}
+
+/* blinking block caret */
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 0.15em;
+  vertical-align: -0.15em;
+  background: var(--mint);
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* mouse-driven parallax layer: --depth in px, sign sets direction */
+.mouse-layer {
+  --mx: 0;
+  --my: 0;
+  transform: translate3d(calc(var(--mx) * var(--depth, 10px)), calc(var(--my) * var(--depth, 10px)), 0);
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.06);
+}
+.outline-hero {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(228 228 231 / 0.85);
+  transition: color 0.4s, -webkit-text-stroke-color 0.4s;
+}
+.outline-hero:hover {
+  color: var(--mint);
+  -webkit-text-stroke-color: var(--mint);
+}
+
+/* RGB-split glitch on headings */
+.glitch {
+  position: relative;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.glitch::before {
+  color: var(--pink);
+  transform: translate(-3px, 0);
+  mix-blend-mode: screen;
+}
+.glitch::after {
+  color: var(--cyan);
+  transform: translate(3px, 0);
+  mix-blend-mode: screen;
+}
+.glitch:hover::before {
+  opacity: 0.8;
+  animation: glitch-a 0.35s steps(2) infinite;
+}
+.glitch:hover::after {
+  opacity: 0.8;
+  animation: glitch-b 0.35s steps(2) infinite;
+}
+@keyframes glitch-a {
+  0% { clip-path: inset(10% 0 60% 0); }
+  25% { clip-path: inset(70% 0 5% 0); }
+  50% { clip-path: inset(30% 0 40% 0); }
+  75% { clip-path: inset(85% 0 2% 0); }
+  100% { clip-path: inset(5% 0 80% 0); }
+}
+@keyframes glitch-b {
+  0% { clip-path: inset(60% 0 10% 0); }
+  25% { clip-path: inset(5% 0 70% 0); }
+  50% { clip-path: inset(45% 0 30% 0); }
+  75% { clip-path: inset(2% 0 85% 0); }
+  100% { clip-path: inset(75% 0 8% 0); }
+}
+
+.crt-lines {
+  background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 3px);
+}
+
+.hud-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgb(255 255 255 / 0.25);
+}
+
+.scroll-line {
+  display: block;
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(to bottom, var(--mint), transparent);
+  animation: scroll-line 1.8s ease-in-out infinite;
+  transform-origin: top;
+}
+@keyframes scroll-line {
+  0% { transform: scaleY(0); opacity: 1; }
+  60% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+.tilt-hover {
+  transition: transform 0.25s, border-color 0.25s;
+}
+.tilt-hover:hover {
+  transform: perspective(700px) rotateX(4deg) translateY(-2px);
+  border-color: rgb(124 255 178 / 0.35);
+}
+
+.stack-tile {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: rgb(12 14 18 / 0.85);
+  font-size: 13px;
+  color: rgb(228 228 231);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, color 0.2s;
+}
+.stack-tile:hover {
+  transform: perspective(500px) translateZ(20px) rotateX(10deg);
+  border-color: var(--c);
+  color: var(--c);
+  box-shadow: 0 8px 30px -12px var(--c);
+}
+
+/* project cards: pointer-tracked 3D tilt + glare */
+.tilt-wrap {
+  perspective: 1100px;
+}
+.project-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 50%;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out, border-color 0.3s, box-shadow 0.3s;
+  overflow: hidden;
+}
+.project-card:hover {
+  border-color: color-mix(in srgb, var(--c) 45%, transparent);
+  box-shadow: 0 30px 80px -40px var(--c);
+}
+.project-card .glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--gx) var(--gy), rgb(255 255 255 / 0.1), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.project-card:hover .glare {
+  opacity: 1;
+}
+.redacted {
+  background: repeating-linear-gradient(-45deg, rgb(255 92 138 / 0.06) 0 12px, transparent 12px 24px), #07080b;
+}
+
+/* terminal */
+.terminal {
+  color: rgb(212 212 216);
+}
+.term-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(82 82 91 / 0.6) transparent;
+}
+.term-cmd {
+  color: rgb(244 244 245);
+  margin-top: 0.35rem;
+}
+.term-err {
+  color: var(--pink);
+}
+.term-ok {
+  color: var(--mint);
+}
+.term-sys {
+  color: var(--cyan);
+}
+.term-dim {
+  color: rgb(113 113 122);
+}
+.term-link {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Set by the WebGL loop when quality drops below "high": no backdrop blur
+   over the live canvas, solid-ish panels instead, fewer promoted layers. */
+html.lowfx .panel,
+html.lowfx .chip,
+html.lowfx .stack-tile,
+html.lowfx .btn-ghost,
+html.lowfx [class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.lowfx .panel {
+  background: rgb(10 12 16 / 0.94);
+}
+html.lowfx .chip,
+html.lowfx .stack-tile,
+html.lowfx .btn-ghost {
+  background: rgb(10 12 16 / 0.9);
+}
+html.lowfx .mouse-layer {
+  will-change: auto;
+  transition: none;
+}
+
+/* Touch devices: skip the blur-in reveals (animated CSS filters are
+   expensive on mobile GPUs); opacity/translate still animate. */
+@media (pointer: coarse) {
+  .os-root [style*="blur("] {
+    filter: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mouse-layer,
+  .project-card {
+    transform: none !important;
+  }
+  .caret,
+  .scroll-line {
+    animation: none;
+  }
 }
 
 

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -40,7 +40,7 @@ export default function NotFound() {
   if (!mounted) return null;
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1 }}
@@ -71,7 +71,7 @@ export default function NotFound() {
       <div className="relative z-10 container px-4 sm:px-6 mx-auto">
         <div className="max-w-3xl mx-auto">
           {/* 404 Display */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -90,10 +90,10 @@ export default function NotFound() {
             >
               {translations[language].title}
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Messages */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -105,15 +105,15 @@ export default function NotFound() {
             <p className="text-base sm:text-lg text-white/50 font-light">
               {translations[language].subMessage}
             </p>
-          </motion.div>
+          </m.div>
 
           {/* Action Button */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
-            <motion.button
+            <m.button
               onClick={() => (window.location.href = "/")}
               className="group flex items-center gap-2 text-white/70 hover:text-white/90 transition-colors duration-300"
               whileHover={{ x: -5 }}
@@ -125,8 +125,8 @@ export default function NotFound() {
               <span className="text-base sm:text-lg border-b border-white/20 group-hover:border-white/40 pb-1 transition-colors duration-300">
                 {translations[language].action}
               </span>
-            </motion.button>
-          </motion.div>
+            </m.button>
+          </m.div>
         </div>
       </div>
 
@@ -135,6 +135,6 @@ export default function NotFound() {
       <div className="absolute top-[15%] right-[20%] w-1 h-1 bg-indigo-400/40 rounded-full shadow-[0_0_30px_10px_rgba(99,102,241,0.15)]" />
       <div className="absolute bottom-[25%] left-[30%] w-1 h-1 bg-white/40 rounded-full shadow-[0_0_30px_6px_rgba(255,255,255,0.1)]" />
       <div className="absolute bottom-[10%] right-[25%] w-1 h-1 bg-blue-400/40 rounded-full shadow-[0_0_40px_12px_rgba(59,130,246,0.15)]" />
-    </motion.div>
+    </m.div>
   );
 }
