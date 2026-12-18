@@ -341,50 +341,6 @@ export const PROJECTS = [
   },
 ];
 
-// Time machine: every archived version of this site.
-export const VERSIONS = [
-  {
-    version: "v4.0",
-    date: { en: "Dec 2026", pt: "Dez 2026" },
-    year: 2026,
-    path: "/",
-    features: {
-      en: "three.js world, parallax, WebGL scenes per section and a few hidden secrets",
-      pt: "Mundo em three.js, parallax, cenas WebGL por seção e alguns segredos escondidos",
-    },
-  },
-  {
-    version: "v3.0",
-    date: { en: "2025 – 2026", pt: "2025 – 2026" },
-    year: 2025.5,
-    path: "/v3",
-    features: {
-      en: "Snap-scrolling sections, custom cursor, project filters and the first time machine",
-      pt: "Seções com snap scroll, cursor customizado, filtros de projetos e a primeira máquina do tempo",
-    },
-  },
-  {
-    version: "v2.0",
-    date: { en: "Feb 2025", pt: "Fev 2025" },
-    year: 2025.1,
-    path: "/v2",
-    features: {
-      en: "More polished sections, loading screen and a new hero decoration",
-      pt: "Seções mais polidas, tela de carregamento e nova decoração no hero",
-    },
-  },
-  {
-    version: "v1.0",
-    date: { en: "Jan 2025", pt: "Jan 2025" },
-    year: 2025.0,
-    path: "/v1",
-    features: {
-      en: "The very first portfolio: hero, skills and projects",
-      pt: "O primeiro portfólio: hero, habilidades e projetos",
-    },
-  },
-];
-
 export const UI = {
   confidential: { en: "Under NDA", pt: "Sob NDA" },
   open: { en: "open", pt: "abrir" },
@@ -396,27 +352,18 @@ export const UI = {
     pt: "Aberto a freelas, colaborações e boas conversas. Minha caixa de entrada está sempre aberta.",
   },
   footer: {
-    en: "Built with Next.js, three.js and too much coffee.",
-    pt: "Feito com Next.js, three.js e café demais.",
+    en: "Made with love and coffee by Victor Humberto.",
+    pt: "Feito com amor e café por Victor Humberto.",
   },
-  timeMachine: { en: "Time machine", pt: "Máquina do tempo" },
-  clickToTravel: { en: "Pick a version to travel to", pt: "Escolha uma versão para viajar" },
-  current: { en: "you are here", pt: "você está aqui" },
-  timeTravel: { en: "Time travel initiated", pt: "Viagem no tempo iniciada" },
-  travelingTo: { en: "Traveling to", pt: "Viajando para" },
-  easterEgg: { en: "psst — there's a hidden terminal. press `", pt: "psst — tem um terminal escondido. aperte `" },
-  konami: {
-    en: "↑↑↓↓←→←→BA — hyperdrive engaged",
-    pt: "↑↑↓↓←→←→BA — hiperpropulsão ativada",
-  },
+  copy: { en: "copy", pt: "copiar" },
+  copied: { en: "copied!", pt: "copiado!" },
+  archive: { en: "archive", pt: "arquivo" },
+  now: { en: "now", pt: "agora" },
 };
 
-// Tiny deterministic hash → fake 7-char git SHA.
-export const sha = (str) => {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return (h >>> 0).toString(16).padStart(8, "0").slice(0, 7);
-};
+// Older versions of this site, kept as they were.
+export const ARCHIVE = [
+  { v: "v3", path: "/v3" },
+  { v: "v2", path: "/v2" },
+  { v: "v1", path: "/v1" },
+];

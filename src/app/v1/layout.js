@@ -1,4 +1,4 @@
-import TimeMachine from "@/components/os/TimeMachine";
+import TimeMachine from "@/components/ui/TimeMachine";
 
 // Archived version: keep a way back to the present.
 export default function ArchivedLayout({ children }) {
@@ -6,7 +6,7 @@ export default function ArchivedLayout({ children }) {
     <>
       {children}
       <div className="fixed bottom-4 left-4 z-[90]">
-        <TimeMachine variant="legacy" up />
+        <TimeMachine up />
       </div>
     </>
   );
