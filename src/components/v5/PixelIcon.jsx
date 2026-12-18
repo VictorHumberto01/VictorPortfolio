@@ -14,6 +14,7 @@ import {
   SiKotlin,
 } from "react-icons/si";
 import { pixelSprite } from "./engine";
+import { asset } from "@/lib/asset";
 
 // Logo source per tech: a file in /public/icons, or a react-icons glyph.
 // Anything missing gets a two-letter monogram.
@@ -63,7 +64,7 @@ export default function PixelIcon({ name, active = false, size = 48 }) {
 
   useEffect(() => {
     let svg;
-    if (typeof icon === "string") svg = icon;
+    if (typeof icon === "string") svg = asset(icon);
     else if (icon) {
       const el = glyph.current?.querySelector("svg");
       if (!el) return;

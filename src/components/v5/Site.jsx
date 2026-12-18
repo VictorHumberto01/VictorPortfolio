@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
+import { asset } from "@/lib/asset";
 import {
   t,
   LINKS,
@@ -236,7 +237,7 @@ function About({ lang }) {
           onMouseEnter={() => setHover(true)}
           onMouseLeave={() => setHover(false)}
         >
-          <DotImage src="/profile.jpg" alt="Victor Humberto" active={hover} vignette={0.62} className="aspect-[4/5] w-full" />
+          <DotImage src={asset("/profile.jpg")} alt="Victor Humberto" active={hover} vignette={0.62} className="aspect-[4/5] w-full" />
           <figcaption className="mt-2 font-pixel text-[10px] uppercase tracking-[0.16em] text-[var(--faint)]">
             {hover ? "24-bit" : "1-bit"}
           </figcaption>
@@ -415,7 +416,7 @@ function ProjectCard({ p, i, lang, touch }) {
           {p.banner ? (
             <div className="aspect-[16/10] w-full overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element -- static export, no optimiser */}
-              <img src={p.banner} alt={p.title} loading="lazy" decoding="async" className="shot h-full w-full object-cover" />
+              <img src={asset(p.banner)} alt={p.title} loading="lazy" decoding="async" className="shot h-full w-full object-cover" />
             </div>
           ) : (
             <div className="redacted aspect-[16/10] w-full p-6">
